@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Krzyżówka - JEDNOŚLADY</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            background-color: #f0f2f5; margin: 0; padding: 20px;
+        }
+
+        .crossword-container {
+            position: relative; width: 720px; height: 1018px;
+            background-image: url('tlo_krzyzowka.jpg.jpg'); 
+            background-size: 100% 100%; background-repeat: no-repeat;
+            background-color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cell {
+            position: absolute; width: 29px; height: 29px; text-align: center;
+            font-size: 18px; font-weight: bold; text-transform: uppercase;
+            border: 1px solid #7f8c8d; background: rgba(255, 255, 255, 0.7);
+            outline: none; line-height: 29px; z-index: 10;
+        }
+
+        .cell.main-col { border: 2px solid #e67e22; background: rgba(230, 126, 34, 0.2); }
+        
+        .cell.final-haslo { 
+            border: 2px solid #e67e22; background: white; 
+            width: 33px; height: 33px; line-height: 33px; 
+            font-size: 20px; color: #d35400;
+        }
+
+        .cell.correct { background: #2ecc71 !important; color: white; border-color: #27ae60; }
+        .cell.wrong { background: #e74c3c !important; color: white; border-color: #c0392b; }
+
+        .controls { margin-top: 25px; display: flex; gap: 10px; }
+        button { padding: 12px 35px; font-size: 16px; cursor: pointer; background: #e67e22; color: white; border: none; border-radius: 25px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #d35400; transform: scale(1.05); }
+
+        #victory-msg {
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 30px; border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            text-align: center; z-index: 1000; border: 4px solid #e67e22;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="crossword-container" id="grid">
+        <input type="text" id="h1" class="cell main-col" style="top: 147px; left: 281px;" data-ans="J" autocomplete="off">
+        <input type="text" class="cell" style="top: 147px; left: 317px;" data-ans="E" autocomplete="off">
+        <input type="text" class="cell" style="top: 147px; left: 354px;" data-ans="Z" autocomplete="off">
+        <input type="text" class="cell" style="top: 147px; left: 390px;" data-ans="I" autocomplete="off">
+        <input type="text" class="cell" style="top: 147px; left: 426px;" data-ans="O" autocomplete="off">
+        <input type="text" class="cell" style="top: 147px; left: 460px;" data-ans="R" autocomplete="off">
+        <input type="text" class="cell" style="top: 147px; left: 496px;" data-ans="O" autocomplete="off">
+
+        <input type="text" class="cell" style="top: 187px; left: 246px;" data-ans="B" autocomplete="off">
+        <input type="text" id="h2" class="cell main-col" style="top: 187px; left: 282px;" data-ans="E" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 317px;" data-ans="N" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 354px;" data-ans="E" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 389px;" data-ans="D" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 425px;" data-ans="Y" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 460px;" data-ans="K" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 496px;" data-ans="T" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 533px;" data-ans="Y" autocomplete="off">
+        <input type="text" class="cell" style="top: 187px; left: 566px;" data-ans="N" autocomplete="off">
+        <input type="text" class="cell" style="top: 186px; left: 603px;" data-ans="I" autocomplete="off">
+
+        <input type="text" class="cell" style="top: 228px; left: 103px;" data-ans="N" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 140px;" data-ans="O" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 174px;" data-ans="W" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 211px;" data-ans="Y" autocomplete="off">
+        <input type="text" id="h3" class="cell main-col" style="top: 228px; left: 280px;" data-ans="D" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 318px;" data-ans="Ę" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 353px;" data-ans="B" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 389px;" data-ans="I" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 423px;" data-ans="E" autocomplete="off">
+        <input type="text" class="cell" style="top: 228px; left: 460px;" data-ans="C" autocomplete="off">
+
+        <input type="text" class="cell" style="top: 269px; left: 211px;" data-ans="K" autocomplete="off">
+        <input type="text" class="cell" style="top: 269px; left: 246px;" data-ans="A" autocomplete="off">
+        <input type="text" id="h4" class="cell main-col" style="top: 269px; left: 281px;" data-ans="N" autocomplete="off">
+        <input type="text" class="cell" style="top: 269px; left: 318px;" data-ans="A" autocomplete="off">
+        <input type="text" class="cell" style="top: 269px; left: 353px;" data-ans="Ł" autocomplete="off">
+
+        <input type="text" class="cell" style="top: 310px; left: 245px;" data-ans="B" autocomplete="off">
+        <input type="text" id="h5" class="cell main-col" style="top: 309px; left: 280px;" data-ans="O" autocomplete="off">
+        <input type="text" class="cell" style="top: 310px; left: 317px;" data-ans="N" autocomplete="off">
+        <input type="text" class="cell" style="top: 310px; left: 353px;" data-ans="I" autocomplete="off">
+        <input type="text" class="cell" style="top: 310px; left: 388px;" data-ans="K" autocomplete="off">
+        <input type="text" class="cell" style="top: 310px; left: 424px;" data-ans="O" autocomplete="off">
+        <input type="text" class="cell" style="top: 310px; left: 460px;" data-ans="W" autocomplete="off">
+        <input type="text" class="cell" style="top: 310px; left: 496px;" data-ans="O" autocomplete="off">
+
+        <input type="text" id="h6" class="cell main-col" style="top: 351px; left: 281px;" data-ans="Ś" autocomplete="off">
+        <input type="text" class="cell" style="top: 351px; left: 318px;" data-ans="C" autocomplete="off">
+        <input type="text" class="cell" style="top: 353px; left: 353px;" data-ans="I" autocomplete="off">
+        <input type="text" class="cell" style="top: 350px; left: 389px;" data-ans="E" autocomplete="off">
+        <input type="text" class="cell" style="top: 351px; left: 424px;" data-ans="Ż" autocomplete="off">
+        <input type="text" class="cell" style="top: 351px; left: 460px;" data-ans="K" autocomplete="off">
+        <input type="text" class="cell" style="top: 350px; left: 496px;" data-ans="A" autocomplete="off">
+
+        <input type="text" id="h7" class="cell main-col" style="top: 391px; left: 281px;" data-ans="L" autocomplete="off">
+        <input type="text" class="cell" style="top: 391px; left: 317px;" data-ans="U" autocomplete="off">
+        <input type="text" class="cell" style="top: 391px; left: 353px;" data-ans="B" autocomplete="off">
+        <input type="text" class="cell" style="top: 391px; left: 388px;" data-ans="I" autocomplete="off">
+        <input type="text" class="cell" style="top: 391px; left: 424px;" data-ans="Ń" autocomplete="off">
+
+        <input type="text" id="h8" class="cell main-col" style="top: 432px; left: 281px;" data-ans="A" autocomplete="off">
+        <input type="text" class="cell" style="top: 432px; left: 318px;" data-ans="L" autocomplete="off">
+        <input type="text" class="cell" style="top: 432px; left: 352px;" data-ans="E" autocomplete="off">
+        <input type="text" class="cell" style="top: 432px; left: 388px;" data-ans="J" autocomplete="off">
+        <input type="text" class="cell" style="top: 432px; left: 424px;" data-ans="A" autocomplete="off">
+
+        <input type="text" id="h9" class="cell main-col" style="top: 472px; left: 281px;" data-ans="D" autocomplete="off">
+        <input type="text" class="cell" style="top: 473px; left: 317px;" data-ans="O" autocomplete="off">
+        <input type="text" class="cell" style="top: 473px; left: 353px;" data-ans="L" autocomplete="off">
+        <input type="text" class="cell" style="top: 473px; left: 388px;" data-ans="I" autocomplete="off">
+        <input type="text" class="cell" style="top: 472px; left: 425px;" data-ans="N" autocomplete="off">
+        <input type="text" class="cell" style="top: 473px; left: 460px;" data-ans="A" autocomplete="off">
+
+        <input type="text" class="cell" style="top: 513px; left: 139px;" data-ans="T" autocomplete="off">
+        <input type="text" class="cell" style="top: 513px; left: 175px;" data-ans="R" autocomplete="off">
+        <input type="text" class="cell" style="top: 514px; left: 210px;" data-ans="A" autocomplete="off">
+        <input type="text" class="cell" style="top: 514px; left: 247px;" data-ans="S" autocomplete="off">
+        <input type="text" id="h10" class="cell main-col" style="top: 514px; left: 280px;" data-ans="Y" autocomplete="off">
+
+        <input type="text" id="target-h1" class="cell final-haslo" style="top: 937px; left: 78px;" data-ans="J" readonly>
+        <input type="text" id="target-h2" class="cell final-haslo" style="top: 937px; left: 119px;" data-ans="E" readonly>
+        <input type="text" id="target-h3" class="cell final-haslo" style="top: 937px; left: 160px;" data-ans="D" readonly>
+        <input type="text" id="target-h4" class="cell final-haslo" style="top: 937px; left: 201px;" data-ans="N" readonly>
+        <input type="text" id="target-h5" class="cell final-haslo" style="top: 937px; left: 242px;" data-ans="O" readonly>
+        <input type="text" id="target-h6" class="cell final-haslo" style="top: 937px; left: 283px;" data-ans="Ś" readonly>
+        <input type="text" id="target-h7" class="cell final-haslo" style="top: 937px; left: 324px;" data-ans="L" readonly>
+        <input type="text" id="target-h8" class="cell final-haslo" style="top: 937px; left: 365px;" data-ans="A" readonly>
+        <input type="text" id="target-h9" class="cell final-haslo" style="top: 937px; left: 406px;" data-ans="D" readonly>
+        <input type="text" id="target-h10" class="cell final-haslo" style="top: 937px; left: 447px;" data-ans="Y" readonly>
+    </div>
+
+    <div id="victory-msg">
+        <h2 style="color: #e67e22; margin-top: 0;">🚲 BRAWO! 🚲</h2>
+        <p>Hasło <strong>JEDNOŚLADY</strong> jest prawidłowe!</p>
+        <button onclick="document.getElementById('victory-msg').style.display='none'">SUPER!</button>
+    </div>
+
+    <div class="controls">
+        <button onclick="check()">SPRAWDŹ</button>
+        <button onclick="location.reload()" style="background:#7f8c8d;">RESET</button>
+    </div>
+
+    <script>
+        const inputs = Array.from(document.querySelectorAll('.cell:not([readonly])'));
+        
+        inputs.forEach((input, index) => {
+            input.setAttribute('maxlength', '1');
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.toUpperCase();
+                e.target.value = val;
+                if (e.target.id && e.target.id.startsWith('h')) {
+                    const target = document.getElementById('target-' + e.target.id);
+                    if (target) target.value = val;
+                }
+                if (val && index < inputs.length - 1) inputs[index + 1].focus();
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) inputs[index - 1].focus();
+            });
+        });
+
+        function check() {
+            let allCorrect = true;
+            document.querySelectorAll('.cell').forEach(cell => {
+                const userVal = cell.value.toUpperCase();
+                const correctVal = cell.getAttribute('data-ans').toUpperCase();
+                if (userVal === correctVal) {
+                    cell.classList.add('correct'); cell.classList.remove('wrong');
+                } else {
+                    if (userVal !== "") {
+                        cell.classList.add('wrong');
+                        cell.classList.remove('correct');
+                    }
+                    allCorrect = false;
+                }
+            });
+            if (allCorrect) document.getElementById('victory-msg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
